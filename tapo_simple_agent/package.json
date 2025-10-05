@@ -1,0 +1,19 @@
+{
+  "name": "bulb",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "tapo": "node tapo.js",
+    "chat": "node index.js"
+  },
+  "dependencies": {
+    "tp-link-tapo-connect": "^2.0.8",
+    "dotenv": "^16.4.5",
+    "openai": "^4.63.0"
+  }
+}
