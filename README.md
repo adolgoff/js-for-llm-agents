@@ -49,9 +49,48 @@ cp .env.example .env
 - `TAPO_EMAIL`, `TAPO_PASSWORD`, `TAPO_PLUG_MAC`
 - `OPENAI_API_KEY`
 
-## Notes
 - Demo code; no retries, auth refresh, or safety checks beyond basics.
 - Be careful: this controls a real device.
 
 ## License
 ISC
+
+---
+
+## `tapo_mcp_agent/` — Local MCP-like Server
+
+Minimal WebSocket JSON-RPC server to control the Tapo plug from the LAN.
+
+- **What it exposes**: methods `tapo_on`, `tapo_off`, `tapo_status`.
+- **Port**: defaults to `3001` (override with `PORT`).
+
+### Setup
+```bash
+cd tapo_mcp_agent
+pnpm install
+cp .env.example .env
+# Fill TAPO_EMAIL, TAPO_PASSWORD, TAPO_PLUG_MAC (and optionally PORT)
+```
+
+### Run
+```bash
+pnpm start
+# -> ws://localhost:3001
+```
+
+### Test (with wscat)
+```bash
+# install once: npm i -g wscat
+wscat -c ws://localhost:3001
+
+# status
+> {"jsonrpc":"2.0","id":1,"method":"tapo_status"}
+
+# turn on
+> {"jsonrpc":"2.0","id":2,"method":"tapo_on"}
+
+# turn off
+> {"jsonrpc":"2.0","id":3,"method":"tapo_off"}
+```
+
+Returns JSON like `{ "jsonrpc": "2.0", "id": 1, "result": { "ok": true, "isOn": false } }`.

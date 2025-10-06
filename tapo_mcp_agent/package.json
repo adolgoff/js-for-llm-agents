@@ -1,0 +1,19 @@
+{
+  "name": "tapo_mcp_agent",
+  "version": "0.1.0",
+  "description": "Minimal MCP-like WebSocket server to control TP-Link Tapo plug via JSON-RPC (localhost)",
+  "license": "ISC",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "bridge": "node stdio_bridge.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "tp-link-tapo-connect": "^2.0.8",
+    "ws": "^8.18.0",
+    "eventsource": "^2.0.2",
+    "node-fetch": "^3.3.2"
+  }
+}
